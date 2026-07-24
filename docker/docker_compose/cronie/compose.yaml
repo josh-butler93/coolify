@@ -1,0 +1,16 @@
+services:
+  cronicle:
+    image: soulteary/cronicle:latest
+    container_name: cronicle
+    restart: unless-stopped
+    ports:
+      - "3012:3012"
+    volumes:
+      - cronicle-data:/opt/cronicle/data
+      - cronicle-logs:/opt/cronicle/logs
+      - cronicle-plugins:/opt/cronicle/plugins
+
+volumes:
+  cronicle-data:
+  cronicle-logs:
+  cronicle-plugins:
